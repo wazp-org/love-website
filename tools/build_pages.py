@@ -259,7 +259,7 @@ def jsonld(page, items, canon):
         prod = {"@type":"Product","name":p["t"],"image":f"https://i.ebayimg.com/images/g/{p['g']}/s-l500.jpg",
                 "url":f"https://www.ebay.co.uk/itm/{p['i']}",
                 "offers":{"@type":"Offer","price":f"{p['p']:.2f}","priceCurrency":"GBP",
-                          "availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition",
+                          "availability":"https://schema.org/"+("OutOfStock" if p.get("oos") else "InStock"),"itemCondition":"https://schema.org/NewCondition",
                           "url":f"https://www.ebay.co.uk/itm/{p['i']}"}}
         b = brand_of(p["t"])
         if b: prod["brand"] = {"@type":"Brand","name":b}
